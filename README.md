@@ -1,27 +1,33 @@
 # Web Prinero Skill
 
-Toolkit de Claude Code para diseñar, construir, auditar y publicar sitios web profesionales.
+A Spanish-first web development toolkit for Claude Code and agent-assisted workflows. Build, review and improve websites with reusable instructions, specialized agents, templates and automation.
 
-## Instalación
+Toolkit en español para crear sitios web con agentes de IA, desde el concepto hasta la publicación.
+
+## Features / Funciones
+
+- 11 specialized agent definitions for design, content, SEO, motion and review.
+- 25 reusable templates for motion, administration and commerce.
+- 15 Python automation scripts and 29 technical guides.
+- Fictional [Prinero demo](ejemplo/prinero/index.html), without client data.
+- Automated Python and JavaScript syntax checks.
+
+## Quick start / Instalación
 
 ```bash
 git clone https://github.com/Prinero-Crea/web-prinero-skill.git ~/.claude/skills/web-prinero-skill
 ```
 
-Consulta [SKILL.md](SKILL.md) para el flujo de trabajo. Incluye agentes, plantillas de movimiento, administración y comercio, scripts y guías técnicas. El [ejemplo ficticio](ejemplo/prinero/index.html) no utiliza datos de clientes.
+Read [SKILL.md](SKILL.md) and open the fictional demo locally. Python, Node.js, Pillow, ffmpeg and external accounts may be needed depending on the workflow. No paid service is required to read the guides or view the demo.
 
-## Requisitos
+## Status / Estado
 
-Python 3.9+, Pillow, ffmpeg y GitHub CLI según el flujo elegido. Las integraciones externas requieren cuentas y configuración propias. Nunca almacenes secretos en Git.
+Early development. Static syntax checks are available; end-to-end tests are pending. Cloudflare Pages is the preferred publishing target. Legacy payment templates target Vercel and require adaptation and sandbox testing before use on Cloudflare. The external scroll engine is not bundled. Never commit client data or credentials.
 
-## Estado
+## Contributing / Contribuir
 
-Versión preliminar: las integraciones y pruebas de extremo a extremo están pendientes. Algunos recursos externos no se distribuyen en esta copia.
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
-## Atribución
+## Attribution / Atribución
 
-Basada en Master Web de El Master IA. Consulta [la licencia MIT original](THIRD-PARTY-LICENSE.txt). Las marcas de servicios externos pertenecen a sus respectivos titulares.
-
-## Compatibilidad y límites
-
-La publicación principal usa Cloudflare Pages. Los scripts y plantillas de pagos heredados requieren Vercel y no son compatibles directamente con Cloudflare Pages; no activar pagos hasta adaptar y probar la integración. El recorrido de video requiere implementar un motor de scroll propio o incorporar uno con licencia verificada. No se incluye código externo sin autorización comprobada.
+Derived in part from Master Web by El Master IA · Alexander Cast. Original MIT terms are preserved in [THIRD-PARTY-LICENSE.txt](THIRD-PARTY-LICENSE.txt). Third-party trademarks remain their owners' property. Licensing of new contributions must be confirmed by the maintainer before public release.
