@@ -54,4 +54,4 @@ dato del negocio se inventa: lo no confirmado queda como pendiente.
 
 ## Referencias
 
-- `references/scroll-world-scrub-engine.js`: motor de scrub portátil en JS puro.
+- Motor de scrub: no incluido; implementar uno propio o usar una dependencia con licencia verificada.

@@ -21,3 +21,7 @@ Versión preliminar: las integraciones y pruebas de extremo a extremo están pen
 ## Atribución
 
 Basada en Master Web de El Master IA. Consulta [la licencia MIT original](THIRD-PARTY-LICENSE.txt). Las marcas de servicios externos pertenecen a sus respectivos titulares.
+
+## Compatibilidad y límites
+
+La publicación principal usa Cloudflare Pages. Los scripts y plantillas de pagos heredados requieren Vercel y no son compatibles directamente con Cloudflare Pages; no activar pagos hasta adaptar y probar la integración. El recorrido de video requiere implementar un motor de scroll propio o incorporar uno con licencia verificada. No se incluye código externo sin autorización comprobada.

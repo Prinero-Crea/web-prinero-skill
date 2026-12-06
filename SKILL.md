@@ -1,11 +1,11 @@
 ---
 name: web-prinero-skill
-description: Flujo completo y propio de Prinero Crea para hacer la web de un negocio cliente de principio a fin. Incluye todo Master Web (fases, agentes, scripts de auditoría, SEO, AEO y CRO, plantillas de movimiento), la guía de efectos por sección con sus prompts, fotos con ChatGPT Desktop en modo Work (lotes), videos con Adobe Firefly en modelos gratis (foto inicial y final) controlando Chrome, y publicación en GitHub + Cloudflare Pages (nunca Vercel). Úsala SIEMPRE que la usuaria pida "hazme la web de <negocio>", "empecemos con <cliente>", recomendar efectos para las secciones, fondos o secuencias en video, mejorar fotos de un cliente o publicar una web, aunque no nombre la habilidad.
+description: Flujo completo y propio de Prinero Crea para hacer la web de un negocio cliente de principio a fin. Incluye componentes de Master Web (fases, agentes, scripts de auditoría, SEO, AEO y CRO, plantillas de movimiento), la guía de efectos por sección con sus prompts, fotos con ChatGPT Desktop en modo Work (lotes), videos con Adobe Firefly en modelos gratis (foto inicial y final) controlando Chrome, y publicación en GitHub + Cloudflare Pages (nunca Vercel). Úsala SIEMPRE que la usuaria pida "hazme la web de <negocio>", "empecemos con <cliente>", recomendar efectos para las secciones, fondos o secuencias en video, mejorar fotos de un cliente o publicar una web, aunque no nombre la habilidad.
 ---
 
 # Web Prinero Skill · de la carpeta del cliente a la web publicada
 
-Habla SIEMPRE en español simple. `<skill>` = esta carpeta. Todo lo necesario está aquí dentro:
+Habla SIEMPRE en español simple. `<skill>` = esta carpeta. Consulta los recursos incluidos y sus límites en README.md:
 
 | Necesitas | Archivo |
 |---|---|
@@ -20,7 +20,7 @@ Habla SIEMPRE en español simple. `<skill>` = esta carpeta. Todo lo necesario es
 | **Videos con Firefly controlando Chrome** | `references/firefly-chrome.md` |
 | Guiones y prompts de video / fotos inicial-final | `references/videos-firefly/` |
 | Paseo de video con scroll | `references/paseo-scroll/` |
-| Tienda y pagos | `references/tienda.md`, `pagos.md`, `plantillas/tienda/` |
+| Tienda y pagos | `references/tienda.md`, `references/pagos.md`, `plantillas/tienda/` |
 | Publicar en GitHub + Cloudflare | `references/publicar.md` |
 | **Panel para que el cliente edite su web** | `references/panel-admin.md` + `plantillas/panel/` + `scripts/usuarios_panel.py` |
 | **Dominio: dónde comprar barato y conectarlo** | `references/dominios.md` |
@@ -30,6 +30,8 @@ Habla SIEMPRE en español simple. `<skill>` = esta carpeta. Todo lo necesario es
 
 Scripts: `python <skill>/scripts/<script>.py` (onboarding, nuevo_brief, arma_equipo, fotos, piezas, seo,
 audita_web, capturas, estado). **No uses `despliega.py`** (es para Vercel): publica con `references/publicar.md`.
+
+Las plantillas de pagos heredadas requieren Vercel; no desplegarlas en Cloudflare sin adaptación y pruebas. El motor externo de scroll no está incluido.
 
 ## Regla de oro
 Si cambias el nombre del negocio por el de la competencia y la página sigue funcionando, es genérica: rehaz el concepto.
