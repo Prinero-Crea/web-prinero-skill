@@ -30,4 +30,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
 ## Attribution / Atribución
 
-Derived in part from Master Web by El Master IA · Alexander Cast. Original MIT terms are preserved in [THIRD-PARTY-LICENSE.txt](THIRD-PARTY-LICENSE.txt). Third-party trademarks remain their owners' property. Licensing of new contributions must be confirmed by the maintainer before public release.
+Derived in part from Master Web by El Master IA · Alexander Cast. Original MIT terms are preserved in [THIRD-PARTY-LICENSE.txt](THIRD-PARTY-LICENSE.txt). Third-party trademarks remain their owners' property. Prinero Crea's own contributions are licensed under [MIT](LICENSE). Third-party material retains its original licensing and notices.
