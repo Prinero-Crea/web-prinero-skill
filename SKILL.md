@@ -24,6 +24,7 @@ Habla SIEMPRE en español simple. `<skill>` = esta carpeta. Todo lo necesario es
 | Publicar en GitHub + Cloudflare | `references/publicar.md` |
 | **Panel para que el cliente edite su web** | `references/panel-admin.md` + `plantillas/panel/` + `scripts/usuarios_panel.py` |
 | **Dominio: dónde comprar barato y conectarlo** | `references/dominios.md` |
+| Ejemplo ficticio | `ejemplo/prinero/` |
 | Agentes (constructor, crítico, motion, SEO…) | `agentes/mw-*.md` |
 | Plantillas de movimiento | `plantillas/base/` (motion.css, revela.js, antes-despues, giro360) |
 

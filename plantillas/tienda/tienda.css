@@ -1,0 +1,72 @@
+/* Master Web · tienda.css — base de la tienda. Toma los tokens de la web (--mw-*) si existen; si no, usa los de abajo.
+   El constructor la ajusta al concepto: cambia tokens, no reescribe la estructura. */
+:root{
+  --t-fondo:var(--mw-fondo,#f6f1e8); --t-tarjeta:var(--mw-tarjeta,#fffaf2); --t-texto:var(--mw-texto,#221c16);
+  --t-suave:var(--mw-suave,#6a6055); --t-acento:var(--mw-acento,#9a3b1a); --t-sobre-acento:var(--mw-sobre-acento,#fdf6ec);
+  --t-linea:var(--mw-linea,rgba(34,28,22,.16)); --t-radio:var(--mw-radio,14px);
+  --t-titulo:var(--mw-font-titulo,Georgia,"Times New Roman",serif); --t-cuerpo:var(--mw-font-cuerpo,system-ui,"Segoe UI",sans-serif);
+  --t-llega:var(--mw-arrive,cubic-bezier(.16,1,.3,1));
+}
+.mwt{background:var(--t-fondo);color:var(--t-texto);font-family:var(--t-cuerpo);margin:0;line-height:1.5}
+.mwt *{box-sizing:border-box}
+.mwt a{color:inherit}
+.mwt h1,.mwt h2,.mwt h3{font-family:var(--t-titulo);line-height:1.1;margin:0}
+.mwt-barra{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px clamp(16px,4vw,48px);border-bottom:1px solid var(--t-linea)}
+.mwt-barra .marca{font-family:var(--t-titulo);font-weight:700;font-size:20px;text-decoration:none}
+.mwt-barra nav{display:flex;gap:18px;align-items:center;font-size:15px}
+.mwt-carrito-btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:1px solid var(--t-linea);border-radius:999px;padding:8px 14px}
+.mwt-carrito-btn b{background:var(--t-acento);color:var(--t-sobre-acento);border-radius:999px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:12px}
+.mwt-main{max-width:1200px;margin:0 auto;padding:clamp(24px,5vw,56px) clamp(16px,4vw,48px)}
+.mwt-intro{max-width:640px}
+.mwt-intro h1{font-size:clamp(34px,5vw,56px)}
+.mwt-intro p{color:var(--t-suave);font-size:18px;margin:12px 0 0}
+.mwt-filtros{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 8px}
+.mwt-filtros button{font:inherit;font-size:14px;border:1px solid var(--t-linea);background:transparent;color:inherit;border-radius:999px;padding:8px 14px;cursor:pointer}
+.mwt-filtros button[aria-pressed="true"]{background:var(--t-texto);color:var(--t-fondo);border-color:var(--t-texto)}
+.mwt-grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;margin-top:22px;list-style:none;padding:0}
+.mwt-card{background:var(--t-tarjeta);border:1px solid var(--t-linea);border-radius:var(--t-radio);overflow:hidden;display:flex;flex-direction:column}
+.mwt-card[hidden]{display:none}
+.mwt-card a{text-decoration:none;display:block}
+.mwt-card img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--t-linea)}
+.mwt-card .info{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.mwt-card h2{font-size:19px}
+.mwt-card .cat{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--t-suave)}
+.mwt-precio{font-weight:700;font-size:18px}
+.mwt-precio s{font-weight:400;color:var(--t-suave);font-size:.85em;margin-left:6px}
+.mwt-agotado{font-size:13px;color:var(--t-suave)}
+.mwt-btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;font:inherit;font-weight:600;font-size:16px;border:0;border-radius:999px;padding:14px 22px;background:var(--t-acento);color:var(--t-sobre-acento);cursor:pointer;text-decoration:none;transition:transform 160ms var(--t-llega)}
+.mwt-btn:hover{transform:translateY(-1px)}
+.mwt-btn:active{transform:translateY(1px)}
+.mwt-btn.sec{background:transparent;color:var(--t-texto);border:1px solid var(--t-texto)}
+.mwt-btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.mwt-btn:focus-visible,.mwt-filtros button:focus-visible,.mwt a:focus-visible{outline:3px solid var(--t-acento);outline-offset:3px}
+.mwt-ficha{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:start}
+.mwt-ficha img{width:100%;height:auto;border-radius:var(--t-radio);display:block;background:var(--t-linea)}
+.mwt-ficha h1{font-size:clamp(30px,4vw,48px);margin-top:6px}
+.mwt-ficha .desc{color:var(--t-suave);font-size:17px;margin:16px 0 22px}
+.mwt-ficha form{display:flex;flex-direction:column;gap:14px;margin-top:22px}
+.mwt-ficha label{font-size:14px;color:var(--t-suave);display:flex;flex-direction:column;gap:6px}
+.mwt-ficha select,.mwt-ficha input{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--t-linea);background:var(--t-tarjeta);color:inherit}
+.mwt-confianza{list-style:none;padding:18px 0 0;margin:22px 0 0;border-top:1px solid var(--t-linea);display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--t-suave)}
+.mwt-migas{font-size:14px;color:var(--t-suave);margin-bottom:20px}
+.mwt-migas a{text-decoration:none}
+.mwt-tabla{width:100%;border-collapse:collapse;margin-top:24px}
+.mwt-tabla th,.mwt-tabla td{text-align:left;padding:14px 8px;border-bottom:1px solid var(--t-linea);vertical-align:middle}
+.mwt-tabla img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.mwt-cant{display:inline-flex;align-items:center;gap:8px}
+.mwt-cant button{font:inherit;width:32px;height:32px;border-radius:50%;border:1px solid var(--t-linea);background:transparent;color:inherit;cursor:pointer}
+.mwt-total{display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:700;margin:24px 0}
+.mwt-pagar{display:flex;flex-wrap:wrap;gap:12px}
+.mwt-nota{font-size:14px;color:var(--t-suave);margin-top:14px}
+.mwt-aviso{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--t-texto);color:var(--t-fondo);padding:12px 18px;border-radius:999px;font-size:15px;transition:transform 360ms var(--t-llega),opacity 240ms var(--t-llega);pointer-events:none;z-index:20}
+.mwt-aviso.ver{transform:translate(-50%,0);opacity:1}
+.mwt-pie{border-top:1px solid var(--t-linea);padding:28px clamp(16px,4vw,48px);display:flex;flex-wrap:wrap;gap:12px 24px;font-size:14px;color:var(--t-suave)}
+.mwt-legal h2{font-size:24px;margin-top:28px}
+.mwt-legal p,.mwt-legal li{color:var(--t-suave);max-width:720px}
+/* En celular la acción principal queda siempre a mano */
+@media (max-width:720px){
+  .mwt-ficha{grid-template-columns:1fr}
+  .mwt-fija{position:sticky;bottom:12px;z-index:5;box-shadow:0 10px 30px rgba(34,28,22,.25)}
+  .mwt-tabla thead{display:none}
+}
+@media (prefers-reduced-motion:reduce){.mwt-btn,.mwt-aviso{transition:none}}

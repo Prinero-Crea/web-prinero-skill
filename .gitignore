@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+Thumbs.db
+.DS_Store
+
+# Secretos y material privado
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.p12
+*.pfx
+**/accesos-panel-PRIVADO.txt
+**/insumos/
+**/FOTOS/
+.wrangler/
+*.sqlite
+*.sqlite3

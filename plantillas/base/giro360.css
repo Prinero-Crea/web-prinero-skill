@@ -1,0 +1,27 @@
+/* master-web · giro360.css — estilos mínimos del visor de giro 360 (ver giro360.js). */
+.mw-giro { position: relative; overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; }
+.mw-giro:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.mw-giro--arrastrando { cursor: grabbing; }
+.mw-giro__poster, .mw-giro__lienzo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mw-giro__lienzo { opacity: 0; transition: opacity var(--mw-chip, 360ms) var(--mw-arrive-gentle, ease-out); }
+.mw-giro--listo .mw-giro__lienzo { opacity: 1; }
+.mw-giro--listo .mw-giro__poster { visibility: hidden; }
+
+/* Puntos sobre piezas: anillo fino que crece al activarse (Cannondale), solo visibles en sus cuadros */
+.mw-giro__punto {
+  position: absolute; left: var(--x); top: var(--y); translate: -50% -50%;
+  opacity: 0; transform: scale(0.9);
+  transition: opacity var(--mw-micro, 160ms) var(--mw-arrive-gentle, ease-out), transform var(--mw-chip, 360ms) var(--mw-arrive, ease-out);
+  pointer-events: none;
+}
+.mw-giro__punto--visible { opacity: 1; transform: none; pointer-events: auto; }
+.mw-js .mw-giro__punto:not(.mw-giro__punto--visible) { visibility: hidden; }
+.mw-giro:not(.mw-giro--js) .mw-giro__punto { opacity: 1; transform: none; pointer-events: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mw-giro__lienzo, .mw-giro__punto { transition: none; }
+}
+
+/* Secuencia al hacer scroll (data-scroll="true"): el tramo alto da el recorrido; la caja se queda fija */
+.mw-secuencia { position: relative; height: var(--mw-secuencia-alto, 300vh); }
+.mw-secuencia > .mw-giro { position: sticky; top: 0; height: 100vh; height: 100svh; cursor: default; }

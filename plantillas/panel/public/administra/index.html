@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel · Prinero</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/administra/admin.css?v=7">
+  <script src="/administra/admin.js?v=7" defer></script>
+</head>
+<body>
+  <!-- Inicio de sesión -->
+  <main id="vista-login" class="auth" hidden>
+    <form class="auth-card" id="form-login" novalidate>
+      <p class="marca-panel"><b>Prinero</b><span>Equipo Prinero</span></p>
+      <h1>Panel de administración</h1>
+      <label>Usuario<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+      <label>Contraseña
+        <span class="pass"><input name="password" type="password" autocomplete="current-password" required><button type="button" class="eye" aria-label="Mostrar contraseña" aria-pressed="false"></button></span>
+      </label>
+      <p class="msg" role="alert"></p>
+      <button class="btn primary" type="submit">Entrar</button>
+    </form>
+  </main>
+
+  <!-- Cambio obligatorio de contraseña -->
+  <main id="vista-cambio" class="auth" hidden>
+    <form class="auth-card" id="form-cambio" novalidate>
+      <p class="marca-panel"><b>Prinero</b><span>Equipo Prinero</span></p>
+      <h2 class="h1">Crea tu contraseña</h2>
+      <p class="hint">Por seguridad, cambia la contraseña temporal antes de continuar.</p>
+      <label>Contraseña actual
+        <span class="pass"><input name="current" type="password" autocomplete="current-password" required><button type="button" class="eye" aria-label="Mostrar contraseña" aria-pressed="false"></button></span>
+      </label>
+      <label>Nueva contraseña (mínimo 8 caracteres)
+        <span class="pass"><input name="password" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="eye" aria-label="Mostrar contraseña" aria-pressed="false"></button></span>
+      </label>
+      <label>Repite la nueva contraseña
+        <span class="pass"><input name="confirm" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="eye" aria-label="Mostrar contraseña" aria-pressed="false"></button></span>
+      </label>
+      <p class="msg" role="alert"></p>
+      <button class="btn primary" type="submit">Guardar contraseña</button>
+    </form>
+  </main>
+
+  <!-- Panel -->
+  <div id="vista-panel" hidden>
+    <header class="top">
+      <p class="marca-panel marca-panel--chica"><b>Prinero</b><span>panel</span></p>
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-tab="contenido" aria-selected="true">Contenido</button>
+        <button role="tab" data-tab="usuarios" aria-selected="false" class="solo-admin">Usuarios</button>
+        <button role="tab" data-tab="cuenta" aria-selected="false">Mi cuenta</button>
+      </nav>
+      <div class="who"><span id="quien"></span><a class="btn ghost small" href="/" target="_blank" rel="noopener">Ver página ↗</a><button class="btn ghost small" id="salir" type="button">Salir</button></div>
+    </header>
+
+    <section id="tab-contenido" class="tab">
+      <div class="intro-panel"><h2>Contenido de la página</h2><p>Cambia textos, fotos, servicios, reseñas y datos de contacto. Pulsa <strong>Guardar cambios</strong> y recarga la página para verlos.</p></div>
+      <div id="grupos"><p class="loading">Cargando…</p></div>
+      <div class="savebar" id="savebar"><span id="estado-guardado">Sin cambios</span><button class="btn ghost" id="descartar" type="button" disabled>Descartar</button><button class="btn primary" id="guardar" type="button" disabled>Guardar cambios</button></div>
+    </section>
+
+    <section id="tab-usuarios" class="tab" hidden>
+      <div class="intro-panel"><h2>Usuarios</h2><p>Los <strong>editores</strong> pueden cambiar el contenido. Los <strong>administradores</strong> también pueden gestionar usuarios.</p></div>
+      <div class="card">
+        <h3>Agregar usuario</h3>
+        <form id="form-usuario" class="grid-form" novalidate>
+          <label>Nombre<input name="name" maxlength="80" placeholder="Ej. Prinero"></label>
+          <label>Usuario<input name="username" maxlength="32" autocapitalize="none" spellcheck="false" placeholder="ej. prinero" required></label>
+          <label>Contraseña
+            <span class="pass"><input name="password" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="eye" aria-label="Mostrar contraseña" aria-pressed="false"></button></span>
+            <button type="button" class="link" id="generar">Generar una segura</button>
+          </label>
+          <label>Rol<select name="role"><option value="editor">Editor (solo contenido)</option><option value="admin">Administrador</option></select></label>
+          <p class="msg" role="alert"></p>
+          <button class="btn primary" type="submit">Agregar usuario</button>
+        </form>
+      </div>
+      <div class="card"><h3>Usuarios actuales</h3><div id="lista-usuarios"></div></div>
+    </section>
+
+    <section id="tab-cuenta" class="tab" hidden>
+      <div class="intro-panel"><h2>Mi cuenta</h2></div>
+      <div class="card narrow">
+        <h3>Cambiar mi contraseña</h3>
+        <form id="form-mi-clave" novalidate>
+          <label>Contraseña actual
+            <span class="pass"><input name="current" type="password" autocomplete="current-password" required><button type="button" class="eye" aria-label="Mostrar contraseña" aria-pressed="false"></button></span>
+          </label>
+          <label>Nueva contraseña (mínimo 8 caracteres)
+            <span class="pass"><input name="password" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="eye" aria-label="Mostrar contraseña" aria-pressed="false"></button></span>
+          </label>
+          <label>Repite la nueva contraseña
+            <span class="pass"><input name="confirm" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="eye" aria-label="Mostrar contraseña" aria-pressed="false"></button></span>
+          </label>
+          <p class="msg" role="alert"></p>
+          <button class="btn primary" type="submit">Cambiar contraseña</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <dialog id="dialogo"><form method="dialog"><h3 id="dlg-titulo"></h3><div id="dlg-cuerpo"></div><p class="msg" role="alert"></p><div class="dlg-acciones"><button class="btn ghost" value="cancel" type="submit">Cancelar</button><button class="btn primary" id="dlg-ok" value="ok" type="button">Aceptar</button></div></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

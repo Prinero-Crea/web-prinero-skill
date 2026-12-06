@@ -1,0 +1,63 @@
+/* master-web · motion.css — sistema de movimiento para web.
+   Curvas y tiempos adaptados del kit de Master Motion (kb/01 y kb/02), traducidos a CSS.
+   Regla: solo se anima transform, opacity, filter y clip-path. Nada de `transition: all`.
+   Se copia a la carpeta de la web y se ajusta; no se enlaza desde un CDN. */
+
+:root {
+  /* Curvas con nombre: cualquier cubic-bezier fuera de esta lista es una decisión que hay que justificar en DESIGN.md */
+  --mw-arrive: cubic-bezier(0.16, 1, 0.3, 1);        /* entradas de texto y UI (expo-out) */
+  --mw-arrive-soft: cubic-bezier(0.22, 1, 0.36, 1);  /* entradas grandes o lentas (quint-out) */
+  --mw-arrive-gentle: cubic-bezier(0.33, 1, 0.68, 1);/* micro-UI y fades */
+  --mw-leave: cubic-bezier(0.7, 0, 0.84, 0);         /* salidas */
+  --mw-move: cubic-bezier(0.65, 0, 0.35, 1);         /* de A a B en pantalla */
+  --mw-snap: cubic-bezier(0.85, 0, 0.15, 1);         /* cambios de estado secos */
+  --mw-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1); /* solo badges o iconos, nunca bloques de texto */
+
+  /* Duraciones (ms) */
+  --mw-micro: 160ms;   /* hover, press, foco */
+  --mw-chip: 360ms;    /* botón, chip, card */
+  --mw-line: 520ms;    /* palabra o línea */
+  --mw-title: 720ms;   /* titular */
+  --mw-panel: 820ms;   /* bloque grande */
+  --mw-stagger: 70ms;  /* entre elementos hermanos; el total nunca pasa de 600ms */
+}
+
+/* Entrada por revelado al hacer scroll. Sin JS el contenido se ve: la clase .mw-js la pone revela.js */
+.mw-js [data-revela] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    transform var(--mw-line) var(--mw-arrive),
+    opacity calc(var(--mw-line) * 0.6) var(--mw-arrive-gentle);
+  transition-delay: calc(var(--mw-i, 0) * var(--mw-stagger));
+}
+.mw-js [data-revela].mw-visible { opacity: 1; transform: none; }
+
+/* Titular con máscara: cada línea sube detrás de su máscara */
+.mw-mascara { display: block; overflow: hidden; padding-bottom: 0.08em; }
+.mw-mascara > span { display: inline-block; }
+.mw-js .mw-mascara > span {
+  transform: translateY(112%);
+  transition: transform var(--mw-line) var(--mw-arrive-soft);
+  transition-delay: calc(var(--mw-i, 0) * 110ms);
+}
+.mw-js .mw-visible .mw-mascara > span, .mw-js .mw-mascara.mw-visible > span { transform: none; }
+
+/* Presión en botones: respuesta inmediata, sin rebote */
+.mw-press { transition: transform var(--mw-micro) var(--mw-arrive-gentle); }
+.mw-press:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .mw-eleva { transition: transform var(--mw-chip) var(--mw-arrive); }
+  .mw-eleva:hover { transform: translateY(-3px); }
+}
+
+/* Subrayado que se dibuja (MarkerHighlight) */
+.mw-marca { background: linear-gradient(currentColor, currentColor) 0 92% / 0% 0.12em no-repeat; }
+.mw-js .mw-visible .mw-marca, .mw-marca.mw-visible { background-size: 100% 0.12em; transition: background-size var(--mw-title) var(--mw-arrive) 240ms; }
+
+/* Movimiento reducido: más suave, no roto. Todo queda visible y quieto. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  .mw-js [data-revela], .mw-js .mw-mascara > span { opacity: 1; transform: none; transition: opacity 200ms var(--mw-arrive-gentle); }
+  .mw-marca { background-size: 100% 0.12em; }
+}

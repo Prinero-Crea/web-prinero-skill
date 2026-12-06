@@ -1,0 +1,15 @@
+/* master-web · antes-despues.css — estilos del comparador (ver antes-despues.js) */
+.mw-ad { margin: 0; }
+.mw-ad img { display: block; width: 100%; height: auto; }
+.mw-ad__control { display: none; }
+.mw-ad--js { position: relative; overflow: hidden; }
+.mw-ad--js .mw-ad__despues { position: absolute; inset: 0; height: 100%; object-fit: cover; clip-path: inset(0 0 0 var(--mw-ad, 50%)); }
+.mw-ad--js::after { /* la línea divisoria */
+  content: ""; position: absolute; top: 0; bottom: 0; left: var(--mw-ad, 50%); width: 2px; translate: -1px 0;
+  background: currentColor; pointer-events: none;
+}
+.mw-ad--js .mw-ad__control {
+  display: block; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize;
+}
+.mw-ad--js .mw-ad__control:focus-visible { opacity: 0.001; }
+.mw-ad--js:has(.mw-ad__control:focus-visible) { outline: 2px solid currentColor; outline-offset: 4px; }
