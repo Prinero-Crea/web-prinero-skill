@@ -18,7 +18,7 @@ Habla SIEMPRE en español simple. `<skill>` = esta carpeta. Consulta los recurso
 | Fotos reales del negocio | `references/fotos.md` + `scripts/fotos.py` |
 | Fotos con ChatGPT Desktop (Work, lote) | `references/chatgpt-work.md` |
 | **Videos con Firefly controlando Chrome** | `references/firefly-chrome.md` |
-| Guiones y prompts de video / fotos inicial-final | `references/videos-firefly/` |
+| **Anuncios Meta Ads y video completo (copy, guion, fotogramas, Firefly y edición)** | `references/videos-firefly/SKILL.md` → `references/videos-firefly/guia.md` |
 | Paseo de video con scroll | `references/paseo-scroll/` |
 | Tienda y pagos | `references/tienda.md`, `references/pagos.md`, `plantillas/tienda/` |
 | Publicar en GitHub + Cloudflare | `references/publicar.md` |
