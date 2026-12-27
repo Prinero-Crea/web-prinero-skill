@@ -1,38 +1,45 @@
 ---
 name: videos-firefly
-description: Crea guiones de video publicitario cortos y cinematográficos y los deja listos para producir con fotos de ChatGPT y la habilidad de video de Adobe Firefly (Asistente de IA), en tomas de 8 segundos con foto inicial y foto final. Úsala SIEMPRE que el usuario pida un video para anuncios o redes (TikTok, Reels, Facebook), un guion de video, "prompts para las fotos", "el concepto para Firefly", un video UGC, un video de antes y después, un video cinematográfico, o quiera promocionar un servicio o producto con video hecho con IA, aunque no diga "skill" ni "Firefly".
+description: Produce anuncios y videos cortos para Meta Ads, Reels, Facebook y TikTok: concepto, guion de venta, fotogramas de ChatGPT, clips de Adobe Firefly y edición final. También prepara prompts para UGC, demostraciones y videos cinematográficos.
 ---
 
-# Videos con IA para anuncios: guion → fotos en ChatGPT → video en Firefly
+# Videos con IA para anuncios: oferta → guion → fotos → Firefly → edición
 
-El usuario produce él mismo los videos. Tu trabajo es entregarle **bloques para copiar y pegar**, nada más: un título que diga dónde va (herramienta · habilidad · qué adjuntar · cómo guardar) y debajo un único bloque de código. Sin explicaciones dentro de los bloques.
+Esta habilidad integra la parte de copy de `mw-copy`, el criterio visual de `mw-piezas`/ `mw-fotos` y la generación de video de Firefly. No requiere construir una web.
 
-## Flujo (siempre en este orden)
+## 1. Brief y oferta
 
-1. **Opciones primero.** Antes de escribir prompts, propón 3 o 4 ideas de guion en una tabla corta (toma · qué se ve · qué se dice) y di cuál recomiendas y por qué. Espera a que el usuario elija. Si ya eligió o pidió todas, sigue.
-2. **Guion por tomas de 8 s.** Videos de 8 a 32 s (1 a 4 tomas). Máximo ~25 palabras habladas por toma de 8 s (≈3 palabras por segundo). El gancho va en los 2 primeros segundos de la toma 1.
-3. **Por cada toma: 2 fotos + 1 concepto.**
-   - Foto inicial y foto final en ChatGPT (`references/prompts-fotos.md`).
-   - Concepto para Firefly en el formato exacto de `references/formato-concepto.md`.
-4. **Cómo unirlo.** Al final, unas líneas para la edición: textos en pantalla, transiciones, placa de cierre.
-5. **Guarda el resultado** en un archivo `escenas.md` dentro de una carpeta por video, además de mostrarlo en el chat si el usuario lo pide ahí.
+- Abre los enlaces de los servicios o productos y verifica las condiciones vigentes: público, beneficio real, precio, alcance, moneda, forma de pago y CTA. No inventes precios, ahorros, reseñas, resultados ni plazos.
+- Distingue un precio único de un plan mensual; el precio de un combo debe indicar qué incluye, los límites y si tiene cobros recurrentes. No anuncies una propuesta de precio hasta que el usuario la apruebe.
+- Para una campaña de varios servicios, usa una promesa central y UN CTA: por ejemplo, atraer con videos, presentar la oferta en una web y atender por mensajería. No intentes explicar todas las características en el anuncio.
+- Si la oferta o una página aún no existe, omite su precio y dirige a una consulta, sin simular una compra o una funcionalidad ya publicada.
 
-## Reglas que más importan
+## 2. Concepto y copy
 
-- **Simple y corto.** Nada de "película" larga ni pasos explicados. Un bloque por cosa.
-- **Personaje consistente.** Describe al personaje igual en todas las tomas (en inglés en `Creator:`) y haz que cada foto nueva se genere adjuntando la anterior.
-- **Foto final casi igual a la inicial:** "mantén exactamente… único cambio: …". Menos cambio = menos deformación = menos créditos perdidos.
-- **Un solo movimiento de cámara por toma** (dolly in, dolly out, orbit, paneo, crash zoom). Varias acciones en una toma suelen dar error.
-- **Sin marcas ni interfaces reales** en las fotos: nada de logo o diseño de WhatsApp, Instagram, Google, Nike… Usa "app de mensajes genérica", "botón verde que dice Escríbenos". Es la causa número uno del error "No se puede cargar".
-- **Textos importantes al editar**, no dentro de la imagen de acción (precio, CTA, subtítulos).
-- **Honestidad.** Personas generadas con IA no se presentan como clientes reales: agrega "Recreación" pequeño al editar. No inventes cifras, resultados ni testimonios reales. No pongas precios si el usuario no los quiere en ese video; si los pone, usa solo los que él dio.
-- **Afirmaciones verdaderas.** Nunca "sin página no apareces en Google" (falso: existe Google Maps). Prefiere "te ves más profesional", "te escriben directo", "ven tus servicios".
+Antes de gastar créditos, propone 3 ideas breves (toma, qué se ve, qué se dice) y recomienda la más fuerte por objetivo. Si el usuario ya eligió el concepto, procede. Para anuncios de conversión, usa gancho visual y verbal en los primeros 2 s, una demostración concreta, beneficio y cierre. Escribe en español natural del público objetivo; evita lenguaje genérico. El titular en pantalla debe ser corto y legible. Un solo llamado a la acción verificable (por ejemplo, «Escríbenos»). El precio es opcional y solo si está confirmado.
 
-## Modelos de video (ver `references/modelos-y-creditos.md`)
-Seedance o Kling 4.0 para tomas de acción (fuego, salpicadura, cámara lenta); Kling normal para tomas tranquilas; Google Veo para personas. El sonido ambiente se deja activado (`generateAudio: true`); la voz narrada sale mejor con ElevenLabs.
+## 3. Guion por tomas y fotogramas
 
-## Si Firefly da "No se puede cargar · Error al procesar esta indicación"
-Sigue `references/errores-firefly.md`.
+- Para Meta Ads, propone por defecto 16–24 s en 9:16, 2–3 tomas de 8 s o clips más cortos cuando el modelo lo requiera; deja un segundo final legible para el CTA. Adapta duración y recorte a la colocación; verifica requisitos oficiales si el usuario pide una especificación exacta.
+- Máximo aproximado de 3 palabras habladas por segundo; 8 s ≈ 24 palabras. Planifica voz, ambiente, textos y cortes antes de generar.
+- Por toma: 1 foto inicial, 1 final derivada de la inicial, 1 concepto de Firefly. Consulta [prompts de fotos](prompts-fotos.md) y [formato de concepto](formato-concepto.md). Reutiliza una referencia del mismo personaje o producto al generar cada nueva imagen; no alteres el producto real.
+- Prioriza fotos y clips reales cuando existan. Las recreaciones IA no son testimonios, clientas, resultados ni locales reales. Identifica recreaciones cuando puedan confundirse. No generes interfaces o logos ajenos dentro de fotogramas; usa interfaces genéricas y agrega texto y la marca propia durante la edición si hay autorización y activos válidos.
+- Foto final casi igual a la inicial: una sola diferencia de acción, encuadre coherente y un solo movimiento de cámara por toma (dolly, paneo, órbita). Evita movimientos simultáneos o deformaciones.
 
-## Tipos de video que funcionan (ver `references/ejemplos.md`)
-UGC testimonio (la clienta muestra SU producto), antes y después con contraste de color frío→dorado, "3 errores" educativo, el celular como protagonista con voz en off, temporada/urgencia, "de una foto a un comercial", comida en cámara lenta, "tu negocio versión película".
+## 4. Dos modos de producción
+
+**Modo de entrega de prompts:** si el usuario va a producir, entrega bloques para copiar y pegar con el título fuera del bloque (herramienta, qué adjuntar, nombre de archivo). Una pieza por bloque.
+
+**Modo generación asistida:** si el usuario pide que el asistente produzca o use el navegador en la nube, genera y revisa los fotogramas de ChatGPT; abre Adobe Firefly en el navegador indicado, verifica la sesión, usa la interfaz visible de generación y carga las imágenes mediante los controles soportados. Si se requiere inicio de sesión, solicita una intervención segura del usuario en esa pestaña; no pidas contraseña ni códigos, ni uses otros proveedores sin su consentimiento. No eludas restricciones de acceso o de la interfaz. Lee [guía Firefly](../firefly-chrome.md) y [modelos y créditos](modelos-y-creditos.md) como referencias históricas, y confirma en la interfaz actual que el modelo admite imágenes inicial y final, duración, proporción y coste. No asumas que una promoción sigue activa. Genera sin cargo adicional solo cuando la interfaz lo confirme y el usuario haya autorizado el trabajo; si consume créditos de pago, detente y solicita aprobación del coste antes de generar. Si no hay opción compatible, informa el bloqueo y entrega los fotogramas, guion y conceptos ya listos.
+
+Verifica cada toma descargada: duración, relación de aspecto, continuidad de personaje/producto, movimiento, errores visibles y sonido. Reintenta solo si es necesario y bajo el mismo límite de coste. Cuando falle «No se puede cargar», consulta [errores](errores-firefly.md) y usa una alternativa soportada, no atajos de seguridad.
+
+## 5. Edita y entrega
+
+- Monta los clips, agrega títulos, subtítulos sincronizados y placa de cierre. Evita texto o llamadas a la acción cerca de los bordes en formatos verticales; compón con zona segura para los controles de la plataforma. Añade voz narrada en español cuando se haya solicitado, ambiente y, si corresponde, música original autorizada; no recrees música protegida ni uses música comercial sin material autorizado.
+- Entrega un MP4 H.264 con audio AAC si hay audio, 1080×1920 cuando las fuentes permitan una salida vertical de calidad. No apliques el límite de 2 MB ni el comando sin audio de videos de fondo web a un anuncio. Comprueba el video final con audio y sin audio, legibilidad de CTA, encuadre, coherencia y duración; no afirmes que generaste o probaste un clip si solo preparaste los prompts.
+- Guarda `escenas.md` con el brief confirmado, guion por toma, prompts de fotogramas y concepto, notas de edición y versión. Si el entorno puede crear archivos, guarda los fotogramas y clips por toma y el MP4 final; entrega por el mecanismo de archivos del chat. No publiques la campaña ni cambies precios web sin instrucción explícita.
+
+## Modelos y tipos de anuncio
+
+Consulta [modelos y créditos](modelos-y-creditos.md) y [ejemplos de guion](ejemplos.md). Kling o Seedance suelen servir para movimiento; Veo para personas hablando, sujeto al modelo, coste y disponibilidad vigentes. Para voces externas, usa solo el proveedor elegido y accesible. Prioriza UGC demostrado, demostración de producto, contraste antes/después honesto o mini historia de un problema y su solución. Evita prometer resultados no verificados.
