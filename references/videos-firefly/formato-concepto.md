@@ -17,7 +17,10 @@ Frame inicial: la primera foto adjunta
 Frame final: la segunda foto adjunta
 Aprobación del frame: ajustes si es necesario
 Confirmación del guión: último chequeo antes de generar el video
-Video: 8s, quality: "high", generateAudio: true ([sonido ambiente que se quiere])
+Video: 8s, quality: [modelo/resolución acordada], generateAudio: true
+Audio: [Voz exacta y español del público objetivo; música instrumental original continua; ambiente y efectos sonoros sincronizados; picos orientativos voz −6 a −3 dBFS, efectos −18 a −12 dBFS, fondo −25 a −20 dBFS. Sin canciones reconocibles ni canto salvo encargo permitido.]
+Efectos visuales: [acción, transición, movimiento único de cámara y efecto concreto].
+Edición: sin subtítulos generados; los letreros de oferta aprobados son independientes; subtítulos karaoke solo después de que Mario apruebe el video montado.
 ```
 
 ## Variantes
