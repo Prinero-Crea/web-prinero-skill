@@ -46,6 +46,39 @@ Verifica cada toma descargada: duración, relación de aspecto, continuidad de p
 - Entrega un MP4 H.264 con audio AAC si hay audio, 1080×1920 cuando las fuentes permitan una salida vertical de calidad. No apliques el límite de 2 MB ni el comando sin audio de videos de fondo web a un anuncio. Comprueba el video final con audio y sin audio, legibilidad de CTA, encuadre, coherencia y duración; no afirmes que generaste o probaste un clip si solo preparaste los prompts.
 - Guarda `escenas.md` con el brief confirmado, guion por toma, prompts de fotogramas y concepto, notas de edición y versión. Si el entorno puede crear archivos, guarda los fotogramas y clips por toma y el MP4 final; entrega por el mecanismo de archivos del chat. No publiques la campaña ni cambies precios web sin instrucción explícita.
 
+## 6. Recorrido UGC de conversión (formato Santafé)
+
+Usar este formato cuando se pida replicar el anuncio de Santafé Resort Premium. Referencia probada de estructura, no garantía de rendimiento. La presentadora aparece en el gancho y en el cierre; su voz continúa sobre el establecimiento y servicios reales. El dominio se pronuncia al final para que la visita al sitio no llegue a ciegas.
+
+**Antes de generar, revisar y guardar en `escenas.md`:**
+- Guion hablado aprobado, literalmente, separado de las instrucciones de cámara/edición. Si piden «guion completo», devolver solo las palabras que se van a decir. No abreviar, agregar ni reescribir por cuenta propia; si la duración no alcanza, acordar un ajuste antes de gastar.
+- Primer fotograma con brazos abiertos y presentadora a suficiente distancia para avanzar natural hacia cámara; último con ambos brazos señalando el lugar, uno por arriba y otro por abajo, misma persona, ropa, fondo, luz y escala coherente. Un avance solo hacia delante, sin retrocesos ni desplazamiento lateral. Acabar la última palabra del gancho **antes** de señalar; impacto sonoro exactamente al completar el gesto. Corte inmediato al establecimiento real, mientras empieza «Mira este lugar/spa…». No prolongar la toma por decir la ubicación.
+- Referencia histórica: Veo 3.1 Lite, 9:16, 720p: apertura 4 s, voz intermedia 8 s sobre el B-roll hasta 10 s y cierre 6 s (total de montaje 20 s). Verificar duración, audio y coste actual en interfaz; solicitar aprobación antes de cada generación que consume créditos. No regenerar a ciegas: revisar el clip y corregir la causa concreta.
+- Priorizar video real a pantalla completa de cada servicio, cortado en cuanto la voz lo nombra; cuando falte material real, recreación ilustrativa fiel, imagen limpia sin marco ni texto incrustado. Animar en Kling únicamente si confirma el coste permitido; no presentar una recreación como caso real. Las etiquetas editoriales propias sí están permitidas y se agregan en edición.
+- Cierre: misma persona y voz; mostrar pantalla de celular de tamaño realista, estable, al decir dominio y CTA. Usar captura de la página publicada, componerla en edición si la IA deforma el texto. Confirmar que el CTA se oye completo.
+- La referencia histórica pidió no música en las tres tomas para mezclar una sola pista instrumental continua al final; para nuevas generaciones seguir el requisito de audio integrado de la sección 3 si el usuario quiere minimizar edición. Pedir música original instrumental de fondo, voz clara y predominante, efectos precisos; nunca música protegida. Evitar cantar o duplicar las voces. No confundir música con subtítulos: estos últimos únicamente después de aprobar el montaje final.
+- Control previo a entregar: ver movimiento de principio a fin, escuchar pronunciación, fuerza y continuidad de voz, confirmar corte al terminar la palabra del gancho y efecto sincronizado, comprobar música de fondo audible sin tapar voz. Si el modelo no respeta el audio, no afirmar que lo hizo; ajustar antes de una nueva generación.
+
+### Prompts de referencia originales (conservar textualmente; adaptar únicamente el contenido y la acción confirmados)
+
+**Apertura**
+
+```text
+Travel UGC commercial, single continuous shot. Start exactly on the first approved image and end on the second. Same adult Colombian presenter, same location, outfit and face. She walks naturally a short distance on the dry poolside deck, smiles and gestures toward the pool; camera tracks backward gently at eye level, keeping her entire body and the real white apartment tower visible. Natural waves and soft water ripples, realistic sun, no deformation, no new buildings. She looks into camera and says exactly in friendly neutral Colombian Spanish: «¿Buscas un plan de fin de semana cerca de Medellín?» Natural pace, accurate lip synchronization, clear confident female voice. Subtle pool water ambience and a gentle transition whoosh at the end, no music, no overlay text, no captions.
+```
+
+**Locución intermedia**
+
+```text
+Same Colombian travel presenter and pool setting as approved reference frames, natural UGC. She introduces the place with a warm enthusiastic neutral Colombian Spanish voice and says exactly: «Mira este lugar en Santa Fe de Antioquia: cuatro piscinas, toboganes, parque acuático y un apartamento completo para cuatro personas.» Complete line, no extra words, crisp articulation, lively pace, natural short pauses. Direct to camera. Clear foreground speech, no music, no titles, no subtitles, no additional voices. This audio will continue over the real property footage.
+```
+
+**Cierre**
+
+```text
+A short authentic Colombian vacation UGC commercial. Start and end on the two exact approved reference photos. Same adult female presenter, same face and hair, same real resort pool at golden hour. She looks up from her smartphone, smiles, turns its screen facing the camera, and gently extends it closer to the lens while keeping her face and body visible. Screen rectangular and stable for later editing. Realistic hands and light, shimmering pool water, warm atmosphere, one continuous take. Native Colombian woman speaking everyday Medellín Spanish, lively and warm, with fluent English pronunciation of the brand Resort Premium. EXACT SPOKEN DIALOGUE (phonetic spelling for pronunciation): «Entra a Santafé rizórt prímiam punto com y reserva directo». The phonetic words rizórt prímiam mean the English brand Resort Premium: pronounce them like the native English words, ri-ZORT PREE-mee-um, IPA /rɪˈzɔːrt ˈpriːmiəm/. Voiced English Z in Resort (not S), English R and final T, stress ZORT; Premium starts PREE, unstressed mee-um. Do not speak these directions. Say the whole dialogue naturally without pausing or repeating, punto com as Spanish words. Accurate lips, no extra speech. Subtle pool ambience, soft chime on phone reveal, no music, no captions or text overlays.
+```
+
 ## Modelos y tipos de anuncio
 
 Consulta [modelos y créditos](modelos-y-creditos.md) y [ejemplos de guion](ejemplos.md). Kling o Seedance suelen servir para movimiento; Veo para personas hablando, sujeto al modelo, coste y disponibilidad vigentes. Para voces externas, usa solo el proveedor elegido y accesible. Prioriza UGC demostrado, demostración de producto, contraste antes/después honesto o mini historia de un problema y su solución. Evita prometer resultados no verificados.
